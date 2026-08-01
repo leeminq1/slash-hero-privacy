@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>개인정보처리방침 | 쪼꼬미 용사단: 슥삭 러시</title>
+  <meta name="description" content="쪼꼬미 용사단: 슥삭 러시 개인정보처리방침 - Privacy Policy for Slash Guild">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-deep: #0a0a1a;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --bg-card-hover: rgba(255, 255, 255, 0.08);
+      --accent-gold: #ffd700;
+      --accent-amber: #ffaa00;
+      --accent-purple: #a855f7;
+      --accent-emerald: #10b981;
+      --accent-blue: #3b82f6;
+      --text-primary: #f0f0f5;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.8;
+    }
+
+    /* ──────── Header ──────── */
+    header {
+      padding: 1.2rem 2rem;
+      background: rgba(10, 10, 26, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .header-brand span:first-child { font-size: 1.3rem; }
+
+    .header-brand-text {
+      font-weight: 800;
+      font-size: 1rem;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-back {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .header-back:hover { color: var(--accent-gold); }
+
+    /* ──────── Main Content ──────── */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+    }
+
+    .page-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .page-app-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-purple);
+      margin-bottom: 3rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 2.5rem 0;
+    }
+
+    /* ──────── Policy Sections ──────── */
+    .policy-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .policy-section h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .policy-section p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .policy-section ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 0.5rem;
+    }
+
+    .policy-section ul li {
+      position: relative;
+      padding-left: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .policy-section ul li::before {
+      content: '•';
+      position: absolute;
+      left: 0.3rem;
+      color: var(--accent-gold);
+      font-weight: bold;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+
+    .badge-safe {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .badge-optional {
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent-blue);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    /* ──────── Highlight Box ──────── */
+    .highlight-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .highlight-box.safe {
+      border-left: 3px solid var(--accent-emerald);
+    }
+
+    .highlight-box.info {
+      border-left: 3px solid var(--accent-blue);
+    }
+
+    /* ──────── Contact Box ──────── */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .contact-box p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .contact-box a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .contact-box a:hover { text-decoration: underline; }
+
+    /* ──────── Footer ──────── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--accent-gold); }
+
+    /* ──────── Responsive ──────── */
+    @media (max-width: 768px) {
+      .container { padding: 2rem 1.5rem 4rem; }
+      header { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="./" class="header-brand">
+      <span>⚔️</span>
+      <span class="header-brand-text">쪼꼬미 용사단: 슥삭 러시</span>
+    </a>
+    <a href="./" class="header-back">← 홈으로</a>
+  </header>
+
+  <main class="container">
+
+    <h1 class="page-title">📜 개인정보처리방침</h1>
+    <p class="page-meta">최종 수정일: 2026-08-01</p>
+    <div class="page-app-info">
+      ⚔️ 쪼꼬미 용사단: 슥삭 러시 (com.min21.slashguild)
+    </div>
+
+    <!-- 1. 개요 -->
+    <div class="policy-section">
+      <h2>📋 개요</h2>
+      <p>
+        본 개인정보처리방침은 <strong>쪼꼬미 용사단: 슥삭 러시</strong> (이하 "본 게임") 이용 시
+        사용자의 개인정보가 어떻게 처리되는지 설명합니다.
+        본 게임은 사용자의 개인정보 보호를 매우 중요하게 여기며, 관련 법률을 준수합니다.
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 2. 로컬 게임 데이터 -->
+    <div class="policy-section">
+      <h2>
+        💾 로컬 게임 데이터
+        <span class="badge badge-safe">✓ 서버 전송 없음</span>
+      </h2>
+      <p>
+        게임 진행 기록, 보유 골드, 길드 훈련 단계와 소리·진동 설정은 사용자의 기기에 로컬로 저장됩니다.
+        이 데이터는 별도 게임 서버로 전송하지 않습니다.
+      </p>
+      <div class="highlight-box safe">
+        <p style="margin: 0;">
+          <strong>✓ 저장되는 데이터:</strong> 게임 진행 상태, 골드, 훈련 단계, 설정(소리/진동)
+        </p>
+        <p style="margin: 0.5rem 0 0;">
+          <strong>✓ 저장 위치:</strong> 사용자 기기 내 로컬 저장소만 사용
+        </p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 3. 수집하지 않는 정보 -->
+    <div class="policy-section">
+      <h2>
+        🛡️ 수집하지 않는 정보
+        <span class="badge badge-safe">✓ 수집 없음</span>
+      </h2>
+      <p>본 게임은 다음과 같은 개인정보를 수집하지 않습니다:</p>
+      <ul>
+        <li>이름, 이메일 주소, 전화번호 등 개인 식별 정보</li>
+        <li>위치 정보 (GPS, IP 기반 위치)</li>
+        <li>연락처, 사진, 파일 등 기기 내 데이터</li>
+        <li>소셜 미디어 계정 정보</li>
+      </ul>
+      <p>별도의 회원가입이나 로그인 없이 게임을 즐기실 수 있습니다.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 4. 선택형 광고 -->
+    <div class="policy-section">
+      <h2>
+        📢 선택형 광고
+        <span class="badge badge-optional">선택 사항</span>
+      </h2>
+      <p>
+        기본 빌드에서는 광고 기능이 비활성화되어 있습니다. 배포 빌드에서 광고 기능을 명시적으로 활성화하면
+        Google Mobile Ads SDK와 User Messaging Platform이 광고 제공 및 동의 관리를 위해
+        다음 정보를 처리할 수 있습니다:
+      </p>
+      <ul>
+        <li>광고 식별자 (Advertising ID)</li>
+        <li>대략적인 기기 정보 (기기 모델, OS 버전 등)</li>
+        <li>광고 상호작용 정보 (클릭, 노출 등)</li>
+      </ul>
+
+      <div class="highlight-box info">
+        <p style="margin: 0;"><strong>광고 표시 규칙:</strong></p>
+        <ul style="margin-top: 0.5rem;">
+          <li>광고 배너는 결과 화면의 전용 영역에만 표시</li>
+          <li>보상형 광고는 사용자가 직접 선택한 경우에만 재생</li>
+          <li>보상 완료 콜백이 전달된 경우에만 골드 지급</li>
+          <li><strong>스플래시, 홈, 튜토리얼, 전투 중에는 광고 미표시</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 5. 제3자 서비스 -->
+    <div class="policy-section">
+      <h2>🔗 제3자 서비스</h2>
+      <p>본 게임이 사용하는 제3자 서비스의 개인정보처리방침은 아래 링크에서 확인할 수 있습니다:</p>
+      <ul>
+        <li>
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
+             style="color: var(--accent-blue); text-decoration: none;">
+            Google Play Services 개인정보처리방침
+          </a>
+        </li>
+        <li>
+          <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener"
+             style="color: var(--accent-blue); text-decoration: none;">
+            Google AdMob 개인정보처리방침
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 6. 선택권과 게임 이용 -->
+    <div class="policy-section">
+      <h2>🎮 선택권과 게임 이용</h2>
+      <p>
+        지역 또는 동의 상태에 따라 광고 개인정보 선택 항목이 필요한 경우 게임 설정 화면에서
+        선택을 다시 열 수 있습니다.
+      </p>
+      <div class="highlight-box safe">
+        <p style="margin: 0;">
+          <strong>✓ 중요:</strong> 광고 동의를 하지 않거나 광고가 로드되지 않아도
+          새게임, 이어하기, 길드 훈련과 모든 전투 기능을 제한 없이 이용할 수 있습니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 7. 아동 개인정보 보호 -->
+    <div class="policy-section">
+      <h2>
+        👶 아동 개인정보 보호
+        <span class="badge badge-safe">✓ 아동 안전</span>
+      </h2>
+      <p>
+        본 게임은 13세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다.
+        만약 부모님이나 보호자가 자녀의 개인정보가 수집되었다고 판단하시면
+        아래 연락처로 문의해 주시면 즉시 해당 정보를 삭제하겠습니다.
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 8. 데이터 보안 -->
+    <div class="policy-section">
+      <h2>🔒 데이터 보안</h2>
+      <p>
+        본 게임은 사용자 데이터를 외부 서버로 전송하지 않으며,
+        모든 게임 데이터는 사용자의 기기에 안전하게 로컬 저장됩니다.
+        사용자가 앱을 삭제하면 모든 로컬 데이터도 함께 삭제됩니다.
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 9. 정책 변경 -->
+    <div class="policy-section">
+      <h2>🔄 정책 변경</h2>
+      <p>
+        본 개인정보처리방침은 법률 변경이나 서비스 업데이트에 따라 수정될 수 있습니다.
+        변경 시 이 페이지의 수정일과 내용을 함께 갱신합니다.
+        중요한 변경 사항이 있을 경우 게임 내 공지를 통해 알려드립니다.
+      </p>
+      <p>
+        사용자는 변경 사항을 주기적으로 확인할 것을 권장합니다.
+        변경된 개인정보처리방침은 이 페이지에 게시한 시점부터 효력이 발생합니다.
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 10. 문의 -->
+    <div class="policy-section">
+      <h2>📮 문의하기</h2>
+      <p>
+        본 개인정보처리방침에 대해 질문이 있거나, 개인정보 관련 요청이 있으시면
+        아래 이메일로 연락해 주세요.
+      </p>
+    </div>
+
+    <div class="contact-box">
+      <p>개발자 이메일</p>
+      <a href="mailto:leeminq1@gmail.com">leeminq1@gmail.com</a>
+      <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">
+        앱 이름: 쪼꼬미 용사단: 슥삭 러시<br>
+        패키지: com.min21.slashguild<br>
+        개발자: leeminq1
+      </p>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>
+      <a href="./">홈</a> · <a href="./privacy-policy.html">개인정보처리방침</a> ·
+      <a href="https://github.com/leeminq1/slash_hero" target="_blank" rel="noopener">GitHub</a>
+    </p>
+    <p style="margin-top: 0.5rem;">© 2026 쪼꼬미 용사단: 슥삭 러시. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

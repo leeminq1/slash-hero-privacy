@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>쪼꼬미 용사단: 슥삭 러시 | Slash Guild</title>
+  <meta name="description" content="쪼꼬미 용사단: 슥삭 러시 - 귀여운 용사들과 함께하는 슥삭 액션 RPG 모바일 게임">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-deep: #0a0a1a;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --bg-card-hover: rgba(255, 255, 255, 0.08);
+      --accent-gold: #ffd700;
+      --accent-amber: #ffaa00;
+      --accent-purple: #a855f7;
+      --accent-blue: #3b82f6;
+      --accent-emerald: #10b981;
+      --text-primary: #f0f0f5;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: rgba(255, 255, 255, 0.08);
+      --glow-gold: 0 0 40px rgba(255, 215, 0, 0.15);
+      --glow-purple: 0 0 40px rgba(168, 85, 247, 0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ──────── Animated Background ──────── */
+    .bg-particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-particles::before,
+    .bg-particles::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: floatOrb 20s ease-in-out infinite;
+    }
+
+    .bg-particles::before {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.12), transparent 70%);
+      top: -100px; left: -100px;
+    }
+
+    .bg-particles::after {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255, 170, 0, 0.1), transparent 70%);
+      bottom: -100px; right: -100px;
+      animation-delay: -10s;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(60px, -40px) scale(1.1); }
+      66% { transform: translate(-30px, 50px) scale(0.95); }
+    }
+
+    /* ──────── Sparkle particles ──────── */
+    .sparkle {
+      position: fixed;
+      width: 3px; height: 3px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: sparkleFloat linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes sparkleFloat {
+      0% { opacity: 0; transform: translateY(100vh) scale(0); }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+    }
+
+    /* ──────── Navigation ──────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      background: rgba(10, 10, 26, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      padding: 0.6rem 2rem;
+      background: rgba(10, 10, 26, 0.95);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .nav-brand-icon {
+      font-size: 1.5rem;
+    }
+
+    .nav-brand-text {
+      font-weight: 800;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent-gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ──────── Hero ──────── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.2rem;
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-purple);
+      margin-bottom: 2rem;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      animation: fadeInUp 0.6s ease 0.1s both;
+    }
+
+    .hero-title .gold {
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.6s ease 0.2s both;
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 3rem;
+      animation: fadeInUp 0.6s ease 0.3s both;
+    }
+
+    .hero-emblem {
+      width: 180px;
+      height: 180px;
+      border-radius: 30px;
+      object-fit: cover;
+      margin-bottom: 2rem;
+      box-shadow: var(--glow-gold);
+      border: 2px solid rgba(255, 215, 0, 0.2);
+      animation: fadeInUp 0.6s ease 0.05s both, pulse 4s ease-in-out infinite 1s;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: var(--glow-gold); }
+      50% { box-shadow: 0 0 60px rgba(255, 215, 0, 0.3); }
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeInUp 0.6s ease 0.4s both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+      color: #1a1a2e;
+      box-shadow: 0 4px 20px rgba(255, 170, 0, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255, 170, 0, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-gold);
+      background: rgba(255, 215, 0, 0.05);
+      transform: translateY(-2px);
+    }
+
+    /* ──────── Sections ──────── */
+    .section {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin-bottom: 3rem;
+    }
+
+    /* ──────── Feature Cards ──────── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .feature-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      border-color: rgba(255, 215, 0, 0.15);
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ──────── Privacy Section ──────── */
+    .privacy-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 3rem;
+      margin-top: 2rem;
+    }
+
+    .privacy-item {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .privacy-item:last-child { border-bottom: none; }
+
+    .privacy-item h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .privacy-item p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .badge-safe {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .badge-optional {
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent-blue);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    /* ──────── Footer ──────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer a:hover { color: var(--accent-gold); }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ──────── Animations ──────── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ──────── Responsive ──────── */
+    @media (max-width: 768px) {
+      nav { padding: 0.8rem 1rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.8rem; }
+      .section { padding: 3rem 1.5rem; }
+      .privacy-section { padding: 1.5rem; }
+      .hero-emblem { width: 130px; height: 130px; border-radius: 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ──────── Divider ──────── */
+    .divider {
+      max-width: 1100px;
+      margin: 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-particles"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="#" class="nav-brand">
+      <span class="nav-brand-icon">⚔️</span>
+      <span class="nav-brand-text">슥삭 러시</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">게임 특징</a></li>
+      <li><a href="#privacy">개인정보처리방침</a></li>
+      <li><a href="#contact">문의</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">⚔️ Google Play에서 만나요</div>
+    <img src="https://raw.githubusercontent.com/leeminq1/slash_hero/main/assets/ui/branding/guild_emblem.png"
+         alt="쪼꼬미 용사단 엠블럼"
+         class="hero-emblem"
+         onerror="this.style.display='none'">
+    <h1 class="hero-title">
+      <span class="gold">쪼꼬미 용사단</span>
+    </h1>
+    <p class="hero-subtitle">슥삭 러시</p>
+    <p class="hero-desc">
+      귀여운 용사들과 함께 몰려오는 적들을 슥삭! 베어넘기세요.<br>
+      길드를 훈련하고, 강력한 보스에 맞서는 액션 RPG!
+    </p>
+    <div class="hero-cta">
+      <a href="#privacy" class="btn btn-primary">📜 개인정보처리방침</a>
+      <a href="#features" class="btn btn-outline">🎮 게임 소개</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="reveal">
+      <p class="section-label">Game Features</p>
+      <h2 class="section-title">⚔️ 슥삭, 베어라!</h2>
+      <p class="section-desc">손가락 하나로 즐기는 짜릿한 액션. 간단하지만 전략적인 전투가 당신을 기다립니다.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <span class="feature-icon">⚔️</span>
+        <h3>슥삭 전투</h3>
+        <p>화면을 스와이프하여 적을 슥삭 베는 직관적이고 시원한 액션 전투 시스템으로 플레이하세요.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🏰</span>
+        <h3>길드 훈련</h3>
+        <p>용사들을 훈련시켜 능력치를 올리고, 더 강한 전투에 도전할 수 있도록 성장시키세요.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🐉</span>
+        <h3>보스 전투</h3>
+        <p>각 스테이지 끝에서 기다리는 강력한 보스 몬스터! 패턴을 파악하고 처치하세요.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🎲</span>
+        <h3>운명의 주사위</h3>
+        <p>전투 중 등장하는 운명의 주사위로 예측 불가능한 버프와 이벤트를 경험하세요.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🔥</span>
+        <h3>웨이브 서바이벌</h3>
+        <p>점점 강해지는 몬스터 웨이브를 막아내며 최고 기록에 도전하세요.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">⚒️</span>
+        <h3>무기 제련</h3>
+        <p>다양한 무기를 제련하고 강화하여 나만의 최강 무기를 만들어보세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Privacy Policy -->
+  <section class="section" id="privacy">
+    <div class="reveal">
+      <p class="section-label">Privacy Policy</p>
+      <h2 class="section-title">📜 개인정보처리방침</h2>
+      <p class="section-desc">
+        쪼꼬미 용사단: 슥삭 러시는 사용자의 개인정보를 소중히 여깁니다.<br>
+        최종 수정일: 2026-08-01
+      </p>
+    </div>
+
+    <div class="privacy-section reveal">
+      <div class="privacy-item">
+        <h3>
+          💾 로컬 게임 데이터
+          <span class="privacy-badge badge-safe">✓ 서버 전송 없음</span>
+        </h3>
+        <p>
+          게임 진행 기록, 보유 골드, 길드 훈련 단계와 소리·진동 설정은 사용자의 기기에 로컬로 저장됩니다.
+          이 데이터는 별도 게임 서버로 전송하지 않습니다.
+        </p>
+      </div>
+
+      <div class="privacy-item">
+        <h3>
+          📢 선택형 광고
+          <span class="privacy-badge badge-optional">선택 사항</span>
+        </h3>
+        <p>
+          기본 빌드에서는 광고 기능이 비활성화되어 있습니다. 배포 빌드에서 광고 기능을 명시적으로 활성화하면
+          Google Mobile Ads SDK와 User Messaging Platform이 광고 제공 및 동의 관리를 위해 광고 식별자,
+          대략적인 기기 정보, 광고 상호작용 정보를 처리할 수 있습니다.
+        </p>
+        <p style="margin-top: 0.75rem;">
+          광고 배너는 결과 화면의 전용 영역에만 표시할 수 있습니다. 보상형 광고는 사용자가 직접 선택한 경우에만
+          열리며, Google SDK가 보상 완료 콜백을 전달한 경우에만 게임 골드를 지급합니다.
+          스플래시, 홈, 튜토리얼과 진행 중인 전투에는 광고를 표시하지 않습니다.
+        </p>
+      </div>
+
+      <div class="privacy-item">
+        <h3>
+          🛡️ 수집하지 않는 정보
+          <span class="privacy-badge badge-safe">✓ 수집 없음</span>
+        </h3>
+        <p>
+          본 게임은 이름, 이메일, 전화번호, 위치 정보 등 개인을 식별할 수 있는 정보를 수집하지 않습니다.
+          별도의 회원가입이나 로그인 없이 게임을 즐기실 수 있습니다.
+        </p>
+      </div>
+
+      <div class="privacy-item">
+        <h3>
+          🎮 선택권과 게임 이용
+        </h3>
+        <p>
+          지역 또는 동의 상태에 따라 광고 개인정보 선택 항목이 필요한 경우 게임 설정 화면에서 선택을
+          다시 열 수 있습니다. 동의를 얻지 못했거나 광고가 로드되지 않아도 새게임, 이어하기, 길드 훈련과
+          모든 전투 기능을 이용할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="privacy-item">
+        <h3>
+          👶 아동 개인정보 보호
+          <span class="privacy-badge badge-safe">✓ 아동 안전</span>
+        </h3>
+        <p>
+          본 게임은 13세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다.
+          만약 부모님이나 보호자가 자녀의 개인정보가 수집되었다고 판단하시면 아래 연락처로 문의해 주시면
+          즉시 해당 정보를 삭제하겠습니다.
+        </p>
+      </div>
+
+      <div class="privacy-item">
+        <h3>
+          🔄 정책 변경
+        </h3>
+        <p>
+          본 개인정보처리방침은 법률 변경이나 서비스 업데이트에 따라 수정될 수 있습니다.
+          변경 시 이 페이지의 수정일과 내용을 함께 갱신합니다.
+          중요한 변경 사항이 있을 경우 게임 내 공지를 통해 알려드립니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="reveal">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">📮 문의하기</h2>
+      <p class="section-desc">
+        게임 관련 문의사항이나 개인정보처리방침에 대한 질문이 있으시면 아래로 연락해 주세요.
+      </p>
+    </div>
+
+    <div class="privacy-section reveal" style="text-align: center;">
+      <p style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 1rem;">
+        개발자 이메일
+      </p>
+      <p style="font-size: 1.3rem; font-weight: 700;">
+        <a href="mailto:leeminq1@gmail.com" style="color: var(--accent-gold); text-decoration: none;">
+          leeminq1@gmail.com
+        </a>
+      </p>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1.5rem;">
+        앱 이름: 쪼꼬미 용사단: 슥삭 러시 (Slash Guild)<br>
+        패키지: com.min21.slashguild
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="#privacy">개인정보처리방침</a>
+      <a href="#features">게임 소개</a>
+      <a href="#contact">문의</a>
+      <a href="https://github.com/leeminq1/slash_hero" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p>© 2026 쪼꼬미 용사단: 슥삭 러시. All rights reserved.</p>
+  </footer>
+
+  <!-- Sparkle particles -->
+  <script>
+    // Generate sparkle particles
+    (function() {
+      const container = document.querySelector('.bg-particles');
+      for (let i = 0; i < 20; i++) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.animationDuration = (8 + Math.random() * 12) + 's';
+        s.style.animationDelay = (Math.random() * 15) + 's';
+        s.style.width = s.style.height = (2 + Math.random() * 3) + 'px';
+        container.appendChild(s);
+      }
+    })();
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(function(el) {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
